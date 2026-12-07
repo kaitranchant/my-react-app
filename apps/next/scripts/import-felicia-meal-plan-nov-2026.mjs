@@ -18,7 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const MEAL_PLAN_NAME = 'Felicia Kmetz Fat Loss 6-Day November 2026'
 const CLIENT_NAME = 'Felicia Kmetz'
 const MEAL_PLAN_DESCRIPTION =
-  '6-day modest fat-loss plan for a 15-year-old wrestler (~1,850 kcal · ~130g P · ~195g C · ~62g F). Portions sized for her plate, not family-scale servings. Three meals, no snacks. Batch-cook Sunday, reheat for school. No mushrooms, cottage cheese, spinach, raw onion, beans, beets, Brussels sprouts, cabbage, olives, blue cheese, jalapeños, or heavy spice. Onion is cooked only.'
+  '6-day modest fat-loss plan for a 15-year-old wrestler (~1,850 kcal · ~130g P · ~195g C · ~62g F). Egg-free Dec 7 update, portions sized for her plate. Three meals, no snacks. Batch-cook Sunday, reheat for school. No mushrooms, cottage cheese, spinach, raw onion, beans, beets, Brussels sprouts, cabbage, olives, blue cheese, jalapeños, heavy spice, or egg. Onion is cooked only.'
 
 const NUTRITION_TARGETS = {
   calories_kcal: 1850,
@@ -128,9 +128,9 @@ function mealFingerprint(meal, foods) {
 }
 
 const mixedBerries = [
-  usdaFood('171711', 45), // blueberries, raw
-  usdaFood('167762', 45), // strawberries, raw
-  usdaFood('167755', 45), // raspberries, raw
+  usdaFood('171711', 40), // blueberries, raw
+  usdaFood('167762', 40), // strawberries, raw
+  usdaFood('167755', 40), // raspberries, raw
 ]
 
 const wheyScoop = customFood('Whey protein powder, vanilla', 30, {
@@ -156,7 +156,7 @@ const soyGarlicSauce = customFood('Soy-garlic sauce', 15, {
 
 const mealPlanDays = [
   {
-    label: 'Day 1 — Chicken Fried Rice',
+    label: 'Day 1 — Teriyaki Chicken',
     notes: null,
     meals: [
       {
@@ -164,26 +164,25 @@ const mealPlanDays = [
         name: 'Yogurt, Granola & Berries',
         sort_order: 0,
         foods: [
-          usdaFood('330137', 220), // Greek yogurt nonfat
-          usdaFood('173892', 40), // granola oats wheat honey
+          usdaFood('330137', 240),
+          usdaFood('173892', 40),
           ...mixedBerries,
-          usdaFood('169640', 10), // honey
-          usdaFood('174266', 12), // peanut butter smooth
+          usdaFood('169640', 12),
+          usdaFood('174266', 12),
         ],
       },
       {
         meal_type: 'lunch',
-        name: 'Chicken Fried Rice',
+        name: 'Teriyaki Chicken Rice Bowl',
         sort_order: 1,
         foods: [
-          usdaFood('171534', 150), // grilled chicken breast
-          usdaFood('168878', 200), // white rice cooked
-          usdaFood('173424', 50), // hard-boiled egg
-          usdaFood('170394', 45), // carrots cooked
-          usdaFood('170420', 45), // green peas cooked
-          usdaFood('169999', 45), // corn cooked
-          usdaFood('172473', 12), // low-sodium soy sauce
-          usdaFood('171016', 6), // sesame oil
+          usdaFood('171534', 160),
+          usdaFood('168878', 220),
+          usdaFood('170394', 40),
+          usdaFood('170420', 40),
+          usdaFood('169999', 40),
+          usdaFood('172890', 25), // reduced-sodium teriyaki
+          usdaFood('171016', 6),
         ],
       },
       {
@@ -191,10 +190,10 @@ const mealPlanDays = [
         name: 'Chicken Thigh, Sweet Potato & Broccoli',
         sort_order: 2,
         foods: [
-          usdaFood('172388', 150), // chicken thigh meat only roasted
-          usdaFood('168483', 200), // baked sweet potato
-          usdaFood('169967', 130), // broccoli cooked
-          usdaFood('171413', 8), // olive oil
+          usdaFood('172388', 140),
+          usdaFood('168483', 210),
+          usdaFood('169967', 120),
+          usdaFood('171413', 8),
         ],
       },
     ],
@@ -205,15 +204,15 @@ const mealPlanDays = [
     meals: [
       {
         meal_type: 'breakfast',
-        name: 'Oats, Egg & Banana',
+        name: 'Overnight Oats',
         sort_order: 0,
         foods: [
-          usdaFood('2346396', 60), // rolled oats dry
-          usdaFood('173424', 50), // hard-boiled egg
-          usdaFood('171267', 140), // 2% milk
-          usdaFood('330137', 90), // Greek yogurt nonfat
-          usdaFood('173944', 100), // banana
-          usdaFood('169640', 8), // honey
+          usdaFood('2346396', 55),
+          usdaFood('171267', 120),
+          usdaFood('330137', 120),
+          usdaFood('170554', 8),
+          usdaFood('173944', 100),
+          usdaFood('169640', 8),
         ],
       },
       {
@@ -221,14 +220,14 @@ const mealPlanDays = [
         name: 'Chicken & Vegetable Soup',
         sort_order: 1,
         foods: [
-          usdaFood('171534', 130), // chicken breast
-          usdaFood('170394', 90), // carrots cooked
-          usdaFood('169291', 90), // zucchini
-          usdaFood('170440', 120), // potato boiled
-          usdaFood('169988', 40), // celery
-          usdaFood('171413', 8), // olive oil
-          usdaFood('328637', 15), // cheddar
-          usdaFood('172794', 50), // whole wheat roll
+          usdaFood('171534', 120),
+          usdaFood('170394', 80),
+          usdaFood('169291', 80),
+          usdaFood('170440', 120),
+          usdaFood('169988', 40),
+          usdaFood('171413', 8),
+          usdaFood('328637', 15),
+          usdaFood('172794', 50),
         ],
       },
       {
@@ -236,12 +235,12 @@ const mealPlanDays = [
         name: 'Sirloin, Rice & Broccoli',
         sort_order: 2,
         foods: [
-          usdaFood('173061', 150), // grilled top sirloin
-          usdaFood('168878', 200), // white rice cooked
-          usdaFood('169967', 130), // broccoli
-          usdaFood('171705', 40), // avocado
+          usdaFood('173061', 145),
+          usdaFood('168878', 220),
+          usdaFood('169967', 120),
+          usdaFood('171705', 40),
           soyGingerSauce,
-          usdaFood('171016', 4), // sesame oil
+          usdaFood('171016', 4),
         ],
       },
     ],
@@ -252,15 +251,15 @@ const mealPlanDays = [
     meals: [
       {
         meal_type: 'breakfast',
-        name: 'Veggie & Egg Breakfast Wrap',
+        name: 'Turkey Sausage & Veggie Wrap',
         sort_order: 0,
         foods: [
-          usdaFood('172187', 110), // scrambled egg
-          usdaFood('2258590', 45), // red bell pepper
-          usdaFood('169291', 45), // zucchini
-          usdaFood('328637', 15), // cheddar
-          usdaFood('174081', 60), // whole wheat tortilla
-          usdaFood('173944', 110), // banana
+          usdaFood('172851', 80),
+          usdaFood('2258590', 40),
+          usdaFood('169291', 40),
+          usdaFood('328637', 15),
+          usdaFood('174081', 55),
+          usdaFood('173944', 100),
         ],
       },
       {
@@ -268,13 +267,13 @@ const mealPlanDays = [
         name: 'Chicken Pasta Salad',
         sort_order: 1,
         foods: [
-          usdaFood('171534', 140), // chicken breast
-          usdaFood('168910', 180), // whole wheat pasta cooked
-          usdaFood('170457', 90), // tomatoes
-          usdaFood('168409', 90), // cucumber
-          usdaFood('173431', 15), // parmesan shredded
-          usdaFood('171413', 8), // olive oil
-          usdaFood('172241', 5), // balsamic vinegar
+          usdaFood('171534', 130),
+          usdaFood('168910', 195),
+          usdaFood('170457', 80),
+          usdaFood('168409', 80),
+          usdaFood('173431', 15),
+          usdaFood('171413', 8),
+          usdaFood('172241', 5),
         ],
       },
       {
@@ -282,11 +281,11 @@ const mealPlanDays = [
         name: 'Salmon, Rice & Asparagus',
         sort_order: 2,
         foods: [
-          usdaFood('175168', 150), // salmon cooked
-          usdaFood('168878', 190), // white rice cooked
-          usdaFood('168390', 130), // asparagus
-          usdaFood('171413', 6), // olive oil
-          usdaFood('167746', 10), // lemon
+          usdaFood('175168', 140),
+          usdaFood('168878', 200),
+          usdaFood('168390', 120),
+          usdaFood('171413', 6),
+          usdaFood('167746', 10),
         ],
       },
     ],
@@ -300,11 +299,11 @@ const mealPlanDays = [
         name: 'Yogurt, Granola & Strawberries',
         sort_order: 0,
         foods: [
-          usdaFood('330137', 220),
-          usdaFood('173892', 35),
-          usdaFood('167762', 130),
-          usdaFood('169640', 10),
-          usdaFood('170554', 8), // chia
+          usdaFood('330137', 240),
+          usdaFood('173892', 32),
+          usdaFood('167762', 120),
+          usdaFood('169640', 12),
+          usdaFood('170554', 8),
         ],
       },
       {
@@ -312,13 +311,13 @@ const mealPlanDays = [
         name: 'Ground Turkey Burrito Bowl',
         sort_order: 1,
         foods: [
-          usdaFood('172851', 150), // 93% turkey pan-broiled
+          usdaFood('172851', 145),
           usdaFood('168878', 180),
-          usdaFood('169999', 80), // corn
-          usdaFood('170110', 55), // cooked red pepper
-          usdaFood('170001', 35), // cooked onion
+          usdaFood('169999', 80),
+          usdaFood('170110', 50),
+          usdaFood('170001', 30),
           usdaFood('328637', 15),
-          usdaFood('174524', 25), // salsa
+          usdaFood('174524', 25),
           usdaFood('171705', 40),
         ],
       },
@@ -327,11 +326,11 @@ const mealPlanDays = [
         name: 'Chicken Stir-Fry',
         sort_order: 2,
         foods: [
-          usdaFood('171534', 140),
-          usdaFood('168878', 190),
-          usdaFood('169967', 80),
-          usdaFood('170394', 55),
-          usdaFood('170011', 55), // snap peas
+          usdaFood('171534', 130),
+          usdaFood('168878', 200),
+          usdaFood('169967', 65),
+          usdaFood('170394', 50),
+          usdaFood('170011', 50),
           soyGarlicSauce,
           usdaFood('171016', 6),
         ],
@@ -347,27 +346,26 @@ const mealPlanDays = [
         name: 'Protein Oats',
         sort_order: 0,
         foods: [
-          usdaFood('2346396', 60),
+          usdaFood('2346396', 55),
           wheyScoop,
-          usdaFood('171267', 180),
+          usdaFood('171267', 160),
           usdaFood('173944', 100),
           usdaFood('174266', 12),
         ],
       },
       {
         meal_type: 'lunch',
-        name: 'Turkey & Vegetable Soup',
+        name: 'Chicken & Rice Casserole',
         sort_order: 1,
         foods: [
-          usdaFood('172851', 130), // 93% turkey pan-broiled
-          usdaFood('170394', 90), // carrots cooked
-          usdaFood('169291', 90), // zucchini
-          usdaFood('169999', 80), // corn
-          usdaFood('170440', 120), // potato boiled
-          usdaFood('168409', 70), // cucumber, side salad
-          usdaFood('170393', 35), // carrot, side salad
-          usdaFood('171413', 10), // olive oil vinaigrette
-          usdaFood('172794', 50), // whole wheat roll
+          usdaFood('171534', 130),
+          usdaFood('168878', 180),
+          usdaFood('170394', 80),
+          usdaFood('169988', 40),
+          usdaFood('171267', 80),
+          usdaFood('173430', 8),
+          usdaFood('328637', 15),
+          usdaFood('172794', 50),
         ],
       },
       {
@@ -375,10 +373,10 @@ const mealPlanDays = [
         name: 'Beef & Sweet Potato Skillet',
         sort_order: 2,
         foods: [
-          usdaFood('174755', 150), // 93% ground beef pan-browned
+          usdaFood('174755', 145),
           usdaFood('168483', 180),
-          usdaFood('170110', 65),
-          usdaFood('169291', 65),
+          usdaFood('170110', 60),
+          usdaFood('169291', 60),
           usdaFood('171413', 8),
           usdaFood('328637', 12),
         ],
@@ -391,25 +389,25 @@ const mealPlanDays = [
     meals: [
       {
         meal_type: 'breakfast',
-        name: 'Breakfast Burrito',
+        name: 'PB & Banana Bagel with Yogurt',
         sort_order: 0,
         foods: [
-          usdaFood('172187', 110),
-          usdaFood('170093', 90), // baked potato
-          usdaFood('328637', 15),
-          usdaFood('174081', 60),
-          usdaFood('174524', 20),
-          usdaFood('169097', 140), // orange
+          usdaFood('167533', 80), // wheat bagel
+          usdaFood('174266', 24),
+          usdaFood('173944', 100),
+          usdaFood('330137', 160),
         ],
       },
       {
         meal_type: 'lunch',
         name: 'Turkey Meatballs & Pasta',
         sort_order: 1,
+        description:
+          'Bind meatballs with milk-soaked breadcrumbs or Greek yogurt instead of egg.',
         foods: [
-          usdaFood('172851', 150),
+          usdaFood('172851', 145),
           usdaFood('168910', 180),
-          usdaFood('171192', 110), // marinara
+          usdaFood('171192', 100),
           usdaFood('173431', 12),
         ],
       },
@@ -418,14 +416,14 @@ const mealPlanDays = [
         name: 'Sheet-Pan Chicken Fajitas',
         sort_order: 2,
         foods: [
-          usdaFood('171534', 150),
-          usdaFood('170110', 90),
-          usdaFood('170428', 90), // cooked green pepper
-          usdaFood('170001', 65), // cooked onion
-          usdaFood('174081', 60), // one tortilla
+          usdaFood('171534', 145),
+          usdaFood('170110', 80),
+          usdaFood('170428', 80),
+          usdaFood('170001', 65),
+          usdaFood('174081', 65),
           usdaFood('328637', 15),
-          usdaFood('172243', 4), // taco/fajita seasoning
-          usdaFood('168155', 10), // lime
+          usdaFood('172243', 4),
+          usdaFood('168155', 10),
         ],
       },
     ],
@@ -740,11 +738,11 @@ const { data: existingProfile } = await supabase
 
 const profileExtras = {
   food_dislikes:
-    'mushrooms, cottage cheese, spinach, raw onions, beans, beets, Brussels sprouts, cabbage, coleslaw, olives, blue cheese, jalapeños, very spicy food',
+    'eggs, mushrooms, cottage cheese, spinach, raw onions, beans, beets, Brussels sprouts, cabbage, coleslaw, olives, blue cheese, jalapeños, very spicy food',
   favorite_foods: 'chicken, Greek yogurt, cooked and raw vegetables, soup, reheat-friendly meals',
   meal_frequency: '3 meals/day, no snacks',
   notes:
-    '15-year-old wrestler. Modest ~15% deficit for fat loss while fueling practice and growth — not a rapid weight cut. Check energy, sleep, and mood weekly; add calories back if those dip.',
+    '15-year-old wrestler. Egg-free plan. Modest deficit for fat loss while fueling practice and growth — not a rapid weight cut. Check energy, sleep, and mood weekly; add calories back if those dip. Bind turkey meatballs without egg.',
 }
 
 if (existingProfile) {
