@@ -590,6 +590,12 @@ export function getWorkoutStatusTone(
   }
 }
 
+function exerciseBlockSectionRank(block: ScheduledExerciseBlock | null): number {
+  if (!block) return EXERCISE_BLOCK_OPTIONS.length + 1
+  const index = EXERCISE_BLOCK_OPTIONS.findIndex((option) => option.value === block)
+  return index === -1 ? EXERCISE_BLOCK_OPTIONS.length : index
+}
+
 export function groupExercisesBySection(
   exercises: ScheduledWorkoutExerciseWithDetails[]
 ): WorkoutLogSection[] {
@@ -613,7 +619,11 @@ export function groupExercisesBySection(
     sections[existingIndex].exercises.push(exercise)
   }
 
-  return sections
+  // Keep canonical block order (Warm-up before Main lift), not first-seen order.
+  return sections.sort(
+    (a, b) =>
+      exerciseBlockSectionRank(a.block) - exerciseBlockSectionRank(b.block)
+  )
 }
 
 export function getEffectiveSetCount(
